@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>配当所得 課税方式チェッカー｜総合課税・申告分離・申告不要の手取り比較（令和8年分）</title>
+<meta name="description" content="上場株式等の配当を「申告不要・総合課税・申告分離課税」で比較。国保・扶養・住民税の方式一致の逆転トラップも確認できる無料ツール。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>配当所得 課税方式チェッカー</h1>
+<p class="sub">申告不要 / 総合課税 / 申告分離課税の負担額を比較（令和8年分・参考目安）</p></header>
+<main>
+<section class="card" aria-labelledby="in">
+<h2 id="in">入力 <span class="badge">参考目安（2026年12月時点）</span></h2>
+<p class="note">初期値は目安です。すべて手動で上書きできます。入力内容は端末内（localStorage）にのみ保存され、送信されません。</p>
+<form id="f" autocomplete="off" onsubmit="return false">
+<label>給与収入（円）<input id="gross" type="number" inputmode="numeric" min="0" step="1" value="4000000"></label>
+<label>その他総合課税所得（事業・不動産・雑等、円）<input id="otherIncome" type="number" inputmode="numeric" step="1" value="0"></label>
+<label>所得控除（基礎控除を除く、円）<small>空欄=給与収入×14.4%</small><input id="deductions" type="number" inputmode="numeric" min="0" step="1" placeholder="自動: 給与収入×14.4%"></label>
+<label>国内上場株式の配当（円）<input id="stockDiv" type="number" inputmode="numeric" min="0" step="1" value="300000"></label>
+<label>国内証券投信の分配金（円）<input id="fundDiv" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
+<label>外国株・J-REIT等の配当（配当控除対象外、円）<input id="foreignDiv" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
+<label>外国所得税額（米国株10%等、円）<input id="foreignTax" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
+<label>上場株式等の譲渡損失（当年＋3年繰越、円）<input id="loss" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
+<label class="chk"><input id="nhiOn" type="checkbox"> 国民健康保険に加入している</label>
+<label>国保 所得割率（%）<input id="nhiRate" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="10.0"></label>
+<label>国保 賦課限度額の残余（円）<input id="nhiCap" type="number" inputmode="numeric" min="0" step="1" value="1090000"></label>
+<label class="chk"><input id="depOn" type="checkbox"> 家族の扶養対象になっている（扶養・特定親族特別控除の判定）</label>
+<label>扶養から外れた場合の家族の税増額目安（円）<input id="depLoss" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
+<div class="row"><button id="reset" type="button" class="ghost">初期値に戻す</button></div>
+</form>
+</section>
+<section class="card" aria-labelledby="out" aria-live="polite">
+<h2 id="out">比較結果（負担額が小さいほど有利）</h2>
+<p id="verdict" class="verdict"></p>
+<div class="tablewrap"><table id="tbl"><thead><tr><th>方式</th><th>負担額合計</th><th>所得税</th><th>住民税</th><th>国保増</th><th>扶養損</th></tr></thead><tbody></tbody></table></div>
+<ul id="warn" class="warn"></ul>
+<div class="row"><button id="copy" type="button">結果をコピー</button><span id="copied" role="status"></span></div>
+</section>
+<section class="card">
+<h2>関連リンク</h2>
+<ul class="links">
+<li><a href="https://note.com/wotaby" target="_blank" rel="noopener">note（wotaby）：配当金の確定申告 判定ガイド</a></li>
+<li><a href="https://www.amazon.co.jp/s?k=%E9%85%8D%E5%BD%93%E9%87%91+%E7%A2%BA%E5%AE%9A%E7%94%B3%E5%91%8A+%E7%B7%8F%E5%90%88%E8%AA%B2%E7%A8%8E+%E7%94%B3%E5%91%8A%E5%88%86%E9%9B%A2%E8%AA%B2%E7%A8%8E&amp;tag=henachokoo09-22" target="_blank" rel="noopener sponsored">Amazonで関連書籍を探す（アソシエイト・PR）</a></li>
+</ul>
+</section>
+</main>
+<footer><p>本ツールは概算の参考情報であり税務・保険料の確定額ではありません。簡略化: 住民税は所得割のみ（均等割・調整控除・各種税額控除は除く）、国保は所得割率×配当で概算、所得税は100円未満切捨てを行わず、外国税額控除は限度額の簡易計算です。申告方式は提出後に変更できないため、実際の申告は国税庁・お住まいの自治体の情報や専門家に確認してください。</p></footer>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

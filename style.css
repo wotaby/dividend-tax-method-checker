@@ -1,0 +1,25 @@
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f4f6f9;color:#1b2430;overflow-x:hidden}
+header{background:#12355b;color:#fff;padding:16px}
+h1{margin:0;font-size:1.25rem}.sub{margin:4px 0 0;font-size:.85rem;opacity:.85}
+main{max-width:720px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h2{font-size:1.05rem;margin:0 0 8px}
+.badge{display:inline-block;font-size:.7rem;background:#fff3cd;color:#664d03;border-radius:999px;padding:2px 8px;vertical-align:middle}
+.note{font-size:.8rem;color:#52606d;margin:0 0 8px}
+label{display:block;margin:10px 0;font-size:.88rem}
+label small{display:block;color:#6b7785;font-size:.75rem}
+input[type=number]{display:block;width:100%;margin-top:4px;padding:10px;font-size:1rem;border:1px solid #b8c2cc;border-radius:6px}
+label.chk{display:flex;gap:8px;align-items:flex-start}label.chk input{margin-top:5px}
+button{font-size:1rem;padding:10px 16px;border:0;border-radius:6px;background:#12355b;color:#fff;cursor:pointer}
+button.ghost{background:#e4e9ee;color:#1b2430}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.verdict{font-weight:700;margin:4px 0 10px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th,td{padding:6px 4px;border-bottom:1px solid #e1e6eb;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+tr.best td{background:#e6f6ea;font-weight:700}
+.warn{padding-left:18px;font-size:.84rem;color:#8a3b00}
+.links{padding-left:18px;font-size:.9rem}
+footer{max-width:720px;margin:0 auto;padding:4px 14px 24px;font-size:.72rem;color:#52606d}

@@ -1,0 +1,33 @@
+// 実行: node tests/smoke_ui.js  (Playwright, 390px)
+const path = require('path');
+const { chromium } = require('playwright');
+(async () => {
+  const url = 'file://' + path.resolve(__dirname, '..', 'index.html');
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, permissions: ['clipboard-read', 'clipboard-write'] });
+  const pg = await ctx.newPage();
+  const errs = []; pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); }); pg.on('pageerror', e => errs.push(String(e)));
+  let pass = 0, fail = 0; const ck = (n, c) => { c ? pass++ : fail++; console.log((c ? 'PASS ' : 'FAIL ') + n); };
+  await pg.goto(url);
+  const noScroll = () => pg.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+  ck('横スクロールなし(初期)', await noScroll());
+  ck('初期: T01 総合課税が最有利', (await pg.textContent('#verdict')).includes('総合課税') && (await pg.textContent('#tbl tbody')).includes('6,285円'));
+  await pg.fill('#gross', '0'); await pg.fill('#otherIncome', '5500000'); await pg.fill('#deductions', '800000'); await pg.check('#nhiOn');
+  ck('T02 国保ONで申告不要が最有利', (await pg.textContent('#verdict')).includes('申告不要') && (await pg.textContent('#tbl tbody')).includes('82,230円'));
+  ck('横スクロールなし(結果)', await noScroll());
+  await pg.reload();
+  ck('localStorage復元', (await pg.inputValue('#otherIncome')) === '5500000' && await pg.isChecked('#nhiOn'));
+  ck('localStorageキー', await pg.evaluate(() => !!localStorage.getItem('dividend_tax_method_checker_v1')));
+  await pg.click('#copy'); await pg.waitForSelector('#copied:not(:empty)');
+  ck('コピー動作', (await pg.textContent('#copied')).includes('コピー'));
+  await pg.click('#reset');
+  ck('リセット', (await pg.inputValue('#gross')) === '4000000' && !(await pg.isChecked('#nhiOn')));
+  await pg.fill('#stockDiv', '0');
+  ck('配当0円で0円表示', (await pg.textContent('#verdict')).includes('0円'));
+  const hrefs = await pg.$$eval('a', as => as.map(a => a.href));
+  ck('リンク制限(note/Amazonタグのみ)', hrefs.every(h => h.startsWith('https://note.com/wotaby') || (h.startsWith('https://www.amazon.co.jp/') && h.includes('tag=henachokoo09-22'))));
+  ck('外部スクリプト/CDNなし', await pg.$$eval('script', s => s.every(x => !x.src || x.src.startsWith('file:'))));
+  ck('コンソールエラー0件', errs.length === 0);
+  console.log(`smoke: ${pass} PASS, ${fail} FAIL`);
+  await b.close(); process.exit(fail ? 1 : 0);
+})();
